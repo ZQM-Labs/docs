@@ -10,7 +10,7 @@ The MkDocs source for docs.zqmlabs.com: player guidance, host/event documentatio
 
 Active, public documentation source. The README's deployment details are operational documentation; this audit has not verified the Cloudflare token or a current successful deployment.
 
-## What is in this repo
+### What is in this repo
 
 - `mkdocs.yml` — site configuration: site name and URL, the Material theme
   with `docs/overrides` as the custom directory, and the full navigation.
@@ -45,7 +45,7 @@ mkdocs build
 Check the navigation in `mkdocs.yml` after adding or renaming a page: every
 nav entry must point at a page that actually exists under `docs/`.
 
-## Deploy
+### Deploy
 
 Source: this repo (`mkdocs.yml`, `docs/`). The live site is Cloudflare Pages
 project `docs` (`docs-8ym.pages.dev`), custom domain `docs.zqmlabs.com` —
@@ -71,9 +71,27 @@ Repeatable route:
 
 Historical note (2026-11-18): the then-known last deployment was 2026-10-24T16:35Z and the live header was absent. That observation predates the current auto-deploy job and is not a current live-state finding. Check the latest workflow result and the live header before claiming the site is current.
 
+## Examples / Patterns
+
+- **Preview content:** run `mkdocs serve` and review the rendered pages locally.
+- **Validate navigation and links:** run `mkdocs build --strict`; keep every `mkdocs.yml` navigation entry aligned with an existing page under `docs/`.
+- **Publish:** use the documented Cloudflare Pages deployment workflow only after reviewing the build and confirming the required secret is configured. A local build does not prove live publication.
+
 ## Validation
 
 The `docs-ci.yml` workflow builds with `mkdocs build --strict`, verifies `site/index.html`, and, on pushes to main/manual dispatch, attempts Wrangler Pages deployment followed by a live `X-Frame-Options: DENY` check. Pull requests build only. Successful publication still depends on the `CLOUDFLARE_API_TOKEN` secret and deploy-job completion; this README audit did not verify either. A strict local build is not evidence of live deployment.
+
+## Coordinate reference systems and spatial semantics
+
+This repository contains game and event documentation, not a geospatial data-processing interface. It defines no CRS/SRID, coordinate order, geometry model, or spatial measurement semantics. Any route or location claims in published game content must be verified by the content owner and field-validation process; the documentation build does not validate geographic accuracy or physical safety.
+
+## Data provenance and licensing
+
+The repository is the source for its MkDocs pages, navigation, theme overrides, and response-header file. Review the provenance and reuse rights of third-party images, fonts, maps, and embedded materials before publication. Repository licensing is stated in [LICENSE](LICENSE); external dependencies and third-party content retain their own terms.
+
+## Performance and operational limits
+
+The site is generated as static MkDocs output. The documented CI build checks strict MkDocs warnings and verifies that `site/index.html` exists; the deployment job checks the live `X-Frame-Options: DENY` header. These checks are not load, accessibility, content-accuracy, route-safety, or cross-device performance benchmarks.
 
 ## Security
 
@@ -88,6 +106,10 @@ Keep `CLOUDFLARE_API_TOKEN` in GitHub Actions secrets and never commit it or pas
 ## Maintenance
 
 Maintained independently by ZQM Labs. The site uses MkDocs Material and deploys by direct Cloudflare Pages upload rather than a native Pages Git build. Recheck the workflow, Wrangler version, token permissions, custom domain, and response headers after deployment changes. Keep build validation and live publication evidence separate.
+
+## Contributing
+
+Make documentation changes in `docs/` and update `mkdocs.yml` navigation when pages are added, renamed, or removed. Run `mkdocs build --strict` before proposing a change. Keep operational claims, deployment status, safety guidance, and content availability tied to current evidence; do not treat a successful build as proof of live publication or event readiness.
 
 ## Contact
 
