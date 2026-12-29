@@ -41,9 +41,15 @@ nav entry must point at a page that actually exists under `docs/`.
 
 Source: this repo (`mkdocs.yml`, `docs/`). The live site is Cloudflare Pages
 project `docs` (`docs-8ym.pages.dev`), custom domain `docs.zqmlabs.com` —
-**direct upload, no Git source and no native Pages Git build**. CI
+**direct upload, no native Pages Git build**. CI
 (`.github/workflows/docs-ci.yml`) builds with `mkdocs build --strict` on the
-self-hosted Linux runners and verifies `site/index.html`; it does not deploy.
+self-hosted Linux runners and verifies `site/index.html`. The current workflow
+also contains a deploy job: on pushes to `main` and manual dispatch it runs
+Wrangler Pages deployment after the strict build, then checks the live
+`X-Frame-Options: DENY` header. Pull requests build only. Successful live
+publication still depends on the `CLOUDFLARE_API_TOKEN` secret being configured
+and the deployment job completing successfully; this README audit did not
+verify the secret or a current successful deployment.
 
 Repeatable route:
 
@@ -55,11 +61,7 @@ Repeatable route:
    pages are present, and confirm `docs/_headers` took effect (live must
    return `X-Frame-Options: DENY`).
 
-Known state (2026-11-18): last deployed 2026-10-24T16:35Z; the repo has since
-been pushed (last push 2026-11-18), so live is stale — the Oct 25–26 Lantern
-Keeper sections are not live, and `_headers` is not taking effect live (no
-`X-Frame-Options` header). A re-deploy is owed. The original Oct 24 upload
-mechanism (wrangler vs dashboard) is unconfirmed.
+Historical note (2026-11-18): the then-known last deployment was 2026-10-24T16:35Z and the live header was absent. That observation predates the current auto-deploy job and is not a current live-state finding. Check the latest workflow result and the live header before claiming the site is current.
 
 ## Contact
 
