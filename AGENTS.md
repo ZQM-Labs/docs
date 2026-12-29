@@ -4,7 +4,7 @@
 - Repository: `ZQM-Labs/docs`
 - Brand context: ZQM Labs; verify actual ownership for shared or legacy components.
 - Visibility at installation: public.
-- Repository role: ZQM Labs repository. Establish its actual purpose and canonical ownership from README, source tree, ADRs, and current consumers before changing behavior or interfaces.
+- Repository role: Public MkDocs Material source and documented Cloudflare Pages deployment workflow for ZQM Labs player, host, and event documentation at docs.zqmlabs.com; source/build success does not prove live publication or service availability.
 
 ## Institutional context
 This is a public repository: include only approved public information. Do not copy private institutional records, client data, internal architecture, private endpoints, or operational details here. Request authorized context from the owner if nonpublic decisions are needed.
@@ -25,3 +25,8 @@ This is a public repository: include only approved public information. Do not co
 - Confirm scope and behavior from current source, not the repository name alone.
 - Update docs/provenance when interfaces, schemas, datasets, procedures, or public claims change.
 - Report outcome, evidence, blockers, and next action.
+
+## Repository-specific operating boundaries
+- Preserve the separation between player guidance, organizer/host instructions, event safety, and current product availability. Do not imply a staffed event, live hosting tier, or active checkout without independent current evidence.
+- Keep documentation claims aligned with the current player/site/fulfillment source and relevant HOLD decisions; links to APIs or products do not prove those services are live.
+- Do not deploy or use Cloudflare credentials without explicit authorization; the presence of a documented deployment workflow does not prove the token or current Pages deployment is configured.
