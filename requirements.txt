@@ -1,0 +1,5 @@
+# Pinned docs build toolchain (verified by local strict build 2027-01-01).
+# Bump deliberately: update pins, rebuild with `mkdocs build --strict`,
+# and confirm the rendered site before merging.
+mkdocs==1.6.1
+mkdocs-material==9.8.3
