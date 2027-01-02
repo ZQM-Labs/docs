@@ -6,6 +6,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      confirm_root_only_overwrites_hub:
+        description: "Root-only deploy REPLACES the docs hub and wipes its 11 sections. Type true only if that is intended."
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -30,7 +35,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install MkDocs Material
-        run: python -m pip install --disable-pip-version-check mkdocs-material
+        run: python -m pip install --disable-pip-version-check -r requirements.txt
 
       - name: Build with strict warnings
         run: mkdocs build --strict
@@ -38,22 +43,24 @@ jobs:
       - name: Verify generated homepage
         run: test -s site/index.html
 
-  # Auto-deploy: every push to main (and every manual workflow_dispatch run)
-  # deploys the built site to Cloudflare Pages project `docs`
-  # (docs.zqmlabs.com) via Wrangler, mirroring the apex deploy pattern
-  # (cloudflare/wrangler-action v4, pinned by SHA).
-  #
-  # SETUP REQUIRED before this job can succeed: add a repo secret
-  # `CLOUDFLARE_API_TOKEN` holding a Cloudflare API token with
-  # Account / Cloudflare Pages / Edit on this account. Until the secret
-  # exists the deploy step fails and the job goes red — the first green
-  # run after the secret is added is the proof the setup works.
-  # The account ID is not a secret (it is the public Cloudflare account
-  # identifier) and is hardcoded below so only the token needs a secret.
+      - name: Emit and verify root version manifest
+        run: |
+          python scripts/write_root_version.py site
+          test -s site/root-version.json
+          cat site/root-version.json
+
+  # ROOT-ONLY deploy, manual + explicitly confirmed ONLY. docs.zqmlabs.com
+  # is a hub composite (this root + 11 Labs sections, direct-uploaded by
+  # the hub builder); deploying this root alone replaces production and
+  # wipes the sections. That is exactly what the previous auto-deploy on
+  # push to main did on 2026-12-31 (secret is configured; run succeeded),
+  # forcing a hub restore on 2027-01-01. See DEPLOY.md. Normal path:
+  # merge to main (build-verify only), then the hub builder republishes
+  # the composite. The account ID below is not a secret.
   deploy:
     name: Deploy to Cloudflare Pages
     needs: build
-    if: ${{ (github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')) && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) }}
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.confirm_root_only_overwrites_hub }}
     runs-on: [self-hosted, Linux, X64, zqm-linux]
     timeout-minutes: 10
     steps:
@@ -66,10 +73,13 @@ jobs:
           python-version: "3.12"
 
       - name: Install MkDocs Material
-        run: python -m pip install --disable-pip-version-check mkdocs-material
+        run: python -m pip install --disable-pip-version-check -r requirements.txt
 
       - name: Build with strict warnings
         run: mkdocs build --strict
+
+      - name: Emit root version manifest
+        run: python scripts/write_root_version.py site
 
       - name: Set up Node.js
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # setup-node
