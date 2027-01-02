@@ -28,7 +28,7 @@ Active, public documentation source. The README's deployment details are operati
 ## Prerequisites
 
 - Python 3.12 and pip for the documented CI build.
-- MkDocs Material, installed with `python -m pip install mkdocs-material`.
+- MkDocs Material, installed with `python -m pip install -r requirements.txt`.
 - Node.js 22 is used by the CI deployment job for the pinned Wrangler action; it is not needed for a local MkDocs preview/build.
 - A GitHub Actions secret named `CLOUDFLARE_API_TOKEN` with Cloudflare Pages edit permission is required for the documented automated deployment. The README does not verify that the secret is configured.
 
